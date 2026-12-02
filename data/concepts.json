@@ -1,0 +1,136 @@
+{
+  "nodes": [
+    {
+      "id": "variables",
+      "label": "Variables",
+      "level": 1
+    },
+    {
+      "id": "conditionals",
+      "label": "Conditionals",
+      "level": 1
+    },
+    {
+      "id": "functions",
+      "label": "Functions",
+      "level": 1
+    },
+    {
+      "id": "loops",
+      "label": "Loops",
+      "level": 2
+    },
+    {
+      "id": "arrays",
+      "label": "Arrays",
+      "level": 2
+    },
+    {
+      "id": "strings",
+      "label": "Strings",
+      "level": 2
+    },
+    {
+      "id": "indices",
+      "label": "Indices & Boundaries",
+      "level": 2
+    },
+    {
+      "id": "sorted_arrays",
+      "label": "Sorted Arrays",
+      "level": 3
+    },
+    {
+      "id": "binary_search",
+      "label": "Binary Search",
+      "level": 4
+    },
+    {
+      "id": "recursion",
+      "label": "Recursion",
+      "level": 3
+    },
+    {
+      "id": "base_cases",
+      "label": "Recursive Base Cases",
+      "level": 4
+    },
+    {
+      "id": "linked_lists",
+      "label": "Linked Lists",
+      "level": 3
+    },
+    {
+      "id": "pointers",
+      "label": "Pointers & References",
+      "level": 3
+    },
+    {
+      "id": "two_pointers",
+      "label": "Two Pointers",
+      "level": 3
+    }
+  ],
+  "edges": [
+    {
+      "from": "variables",
+      "to": "loops",
+      "relation": "supports"
+    },
+    {
+      "from": "conditionals",
+      "to": "loops",
+      "relation": "supports"
+    },
+    {
+      "from": "functions",
+      "to": "recursion",
+      "relation": "supports"
+    },
+    {
+      "from": "loops",
+      "to": "arrays",
+      "relation": "supports"
+    },
+    {
+      "from": "arrays",
+      "to": "sorted_arrays",
+      "relation": "supports"
+    },
+    {
+      "from": "sorted_arrays",
+      "to": "binary_search",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "conditionals",
+      "to": "base_cases",
+      "relation": "supports"
+    },
+    {
+      "from": "recursion",
+      "to": "base_cases",
+      "relation": "prerequisite"
+    },
+    {
+      "from": "arrays",
+      "to": "indices",
+      "relation": "supports"
+    },
+    {
+      "from": "strings",
+      "to": "two_pointers",
+      "relation": "supports"
+    },
+    {
+      "from": "loops",
+      "to": "two_pointers",
+      "relation": "supports"
+    },
+    {
+      "from": "pointers",
+      "to": "linked_lists",
+      "relation": "prerequisite"
+    }
+  ]
+}

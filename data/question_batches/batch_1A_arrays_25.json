@@ -1,0 +1,1268 @@
+[
+  {
+    "id": "arrays-006",
+    "title": "Second Largest Distinct Element",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "single_pass",
+      "distinct_values"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n and n integers. Print the second-largest distinct value, or -1 if fewer than two distinct values exist.",
+    "example": {
+      "input": "5\n4 1 7 7 3\n",
+      "output": "4"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x;\n// TODO: find the second-largest DISTINCT value.\ncout << -1 << '\\n';\n}\n",
+    "test_cases": [
+      {
+        "input": "5\n4 1 7 7 3\n",
+        "expected_output": "4"
+      },
+      {
+        "input": "4\n9 9 9 9\n",
+        "expected_output": "-1"
+      },
+      {
+        "input": "5\n-8 -2 -5 -2 -9\n",
+        "expected_output": "-5"
+      },
+      {
+        "input": "2\n1 2\n",
+        "expected_output": "1"
+      }
+    ],
+    "common_misconceptions": [
+      "counting_duplicate_maxima",
+      "assuming_positive_values"
+    ],
+    "hints": [
+      "Track the largest and second-largest distinct values as you scan.",
+      "Do not update the second-largest value when x equals the largest."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-007",
+    "title": "Check if the Array Is Non-Decreasing",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "comparison",
+      "linear_scan"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n and an array. Print YES if every element is greater than or equal to the previous element; otherwise print NO.",
+    "example": {
+      "input": "5\n1 2 2 4 8\n",
+      "output": "YES"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x;\n    // TODO: check adjacent elements.\n    cout << \"YES\\n\";\n}\n",
+    "test_cases": [
+      {
+        "input": "5\n1 2 2 4 8\n",
+        "expected_output": "YES"
+      },
+      {
+        "input": "4\n1 3 2 4\n",
+        "expected_output": "NO"
+      },
+      {
+        "input": "1\n-7\n",
+        "expected_output": "YES"
+      },
+      {
+        "input": "4\n-4 -3 -2 -1\n",
+        "expected_output": "YES"
+      }
+    ],
+    "common_misconceptions": [
+      "treating_equal_values_as_unsorted"
+    ],
+    "hints": [
+      "Only adjacent pairs need to be checked.",
+      "A single-element array is already non-decreasing."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-008",
+    "title": "Move All Zeroes to the End",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "two_pointers",
+      "stable_partition"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n integers. Move all zeroes to the end while preserving the relative order of non-zero elements. Print the resulting array separated by spaces.",
+    "example": {
+      "input": "6\n0 1 0 3 12 0\n",
+      "output": "1 3 12 0 0 0"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<int>a(n); for(int &x:a)cin>>x;\n// TODO: move zeroes to the end without changing non-zero order.\nfor(int i=0;i<n;i++){if(i)cout<<' ';cout<<a[i];} cout<<'\\n';\n}\n",
+    "test_cases": [
+      {
+        "input": "6\n0 1 0 3 12 0\n",
+        "expected_output": "1 3 12 0 0 0"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected_output": "1 2 3"
+      },
+      {
+        "input": "4\n0 0 0 0\n",
+        "expected_output": "0 0 0 0"
+      },
+      {
+        "input": "5\n0 -1 0 2 0\n",
+        "expected_output": "-1 2 0 0 0"
+      }
+    ],
+    "common_misconceptions": [
+      "swapping_can_change_relative_order"
+    ],
+    "hints": [
+      "Write each non-zero value into the next available position.",
+      "Afterward, fill the remaining positions with zero."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1) extra"
+    }
+  },
+  {
+    "id": "arrays-009",
+    "title": "Remove Duplicates from a Sorted Array",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "two_pointers",
+      "in_place"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n sorted integers. Remove duplicates in place conceptually and print the unique values in their original sorted order, separated by spaces. If none exist, print a blank line.",
+    "example": {
+      "input": "7\n1 1 2 2 2 4 4\n",
+      "output": "1 2 4"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<int>a(n); for(int &x:a)cin>>x;\n// TODO: compact unique values at the front and print them.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "7\n1 1 2 2 2 4 4\n",
+        "expected_output": "1 2 4"
+      },
+      {
+        "input": "4\n1 2 3 4\n",
+        "expected_output": "1 2 3 4"
+      },
+      {
+        "input": "5\n2 2 2 2 2\n",
+        "expected_output": "2"
+      },
+      {
+        "input": "0\n",
+        "expected_output": "\n"
+      }
+    ],
+    "common_misconceptions": [
+      "comparing_non_adjacent_values_unnecessarily"
+    ],
+    "hints": [
+      "Because the input is sorted, duplicates are adjacent.",
+      "Keep a write index for the next unique value."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1) extra"
+    }
+  },
+  {
+    "id": "arrays-010",
+    "title": "Rotate Array Right by K",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "rotation",
+      "modulo"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n, k and n integers. Rotate the array to the right by k positions. Print the result separated by spaces. Treat k greater than n using modulo.",
+    "example": {
+      "input": "5 2\n1 2 3 4 5\n",
+      "output": "4 5 1 2 3"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; long long k; cin >> n >> k; vector<long long>a(n); for(auto &x:a)cin>>x;\n// TODO: rotate right by k positions.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "5 2\n1 2 3 4 5\n",
+        "expected_output": "4 5 1 2 3"
+      },
+      {
+        "input": "4 0\n1 2 3 4\n",
+        "expected_output": "1 2 3 4"
+      },
+      {
+        "input": "3 8\n1 2 3\n",
+        "expected_output": "2 3 1"
+      },
+      {
+        "input": "1 100\n9\n",
+        "expected_output": "9"
+      }
+    ],
+    "common_misconceptions": [
+      "forgetting_k_modulo_n",
+      "rotating_left_instead_of_right"
+    ],
+    "hints": [
+      "Reduce k modulo n first.",
+      "The last k elements become the first k elements."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(n)"
+    }
+  },
+  {
+    "id": "arrays-011",
+    "title": "Find the Missing Number from 1 to N",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "math",
+      "summation"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n, followed by n-1 distinct integers from the range 1 through n. Print the one missing number.",
+    "example": {
+      "input": "5\n1 2 4 5\n",
+      "output": "3"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; long long sum=0; for(int i=0;i<n-1;i++){long long x;cin>>x;sum+=x;}\n// TODO: compute the missing value safely.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "5\n1 2 4 5\n",
+        "expected_output": "3"
+      },
+      {
+        "input": "2\n2\n",
+        "expected_output": "1"
+      },
+      {
+        "input": "1\n",
+        "expected_output": "1"
+      },
+      {
+        "input": "6\n6 1 2 3 5\n",
+        "expected_output": "4"
+      }
+    ],
+    "common_misconceptions": [
+      "off_by_one_in_expected_sum",
+      "integer_overflow"
+    ],
+    "hints": [
+      "Compare the expected sum 1+...+n with the actual sum.",
+      "Use 64-bit arithmetic for the sum."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-012",
+    "title": "Count Frequencies in Sorted Order",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "hash_map",
+      "frequency_count"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n integers. Print each distinct value and its frequency in ascending value order, one pair per line as: value frequency.",
+    "example": {
+      "input": "7\n4 2 4 1 2 4 1\n",
+      "output": "1 2\n2 2\n4 3"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; map<long long,int> freq; for(int i=0;i<n;i++){long long x;cin>>x;freq[x]++;}\n// TODO: print each value and its frequency in ascending order.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "7\n4 2 4 1 2 4 1\n",
+        "expected_output": "1 2\n2 2\n4 3"
+      },
+      {
+        "input": "4\n-1 -1 0 2\n",
+        "expected_output": "-1 2\n0 1\n2 1"
+      },
+      {
+        "input": "0\n",
+        "expected_output": ""
+      }
+    ],
+    "common_misconceptions": [
+      "assuming_input_is_sorted",
+      "forgetting_negative_keys"
+    ],
+    "hints": [
+      "An ordered map keeps keys sorted.",
+      "Increment the count for each input value."
+    ],
+    "expected_complexity": {
+      "time": "O(n log n)",
+      "space": "O(n)"
+    }
+  },
+  {
+    "id": "arrays-013",
+    "title": "Pair with a Given Sum",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "hash_set",
+      "complement"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n, then n integers, then target. Print YES if two different array positions sum to target; otherwise print NO.",
+    "example": {
+      "input": "5\n2 7 11 15 1\n9\n",
+      "output": "YES"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x; long long target;cin>>target;\n// TODO: detect two distinct positions whose values sum to target.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "5\n2 7 11 15 1\n9\n",
+        "expected_output": "YES"
+      },
+      {
+        "input": "4\n1 2 3 4\n8\n",
+        "expected_output": "NO"
+      },
+      {
+        "input": "2\n3 3\n6\n",
+        "expected_output": "YES"
+      },
+      {
+        "input": "1\n5\n10\n",
+        "expected_output": "NO"
+      }
+    ],
+    "common_misconceptions": [
+      "using_same_element_twice",
+      "checking_pair_after_inserting_current_value"
+    ],
+    "hints": [
+      "For each value x, look for target-x among values seen earlier.",
+      "Insert x only after checking its complement."
+    ],
+    "expected_complexity": {
+      "time": "O(n) average",
+      "space": "O(n)"
+    }
+  },
+  {
+    "id": "arrays-014",
+    "title": "Maximum Subarray Sum",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "kadane",
+      "dynamic_programming"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n and an integer array. Print the maximum sum of any non-empty contiguous subarray.",
+    "example": {
+      "input": "8\n-2 -3 4 -1 -2 1 5 -3\n",
+      "output": "7"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x;\n// TODO: compute the maximum non-empty contiguous subarray sum.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "8\n-2 -3 4 -1 -2 1 5 -3\n",
+        "expected_output": "7"
+      },
+      {
+        "input": "3\n-5 -2 -8\n",
+        "expected_output": "-2"
+      },
+      {
+        "input": "1\n7\n",
+        "expected_output": "7"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "expected_output": "15"
+      }
+    ],
+    "common_misconceptions": [
+      "initializing_answer_to_zero",
+      "allowing_empty_subarray"
+    ],
+    "hints": [
+      "At each position, decide whether to extend the previous subarray or start anew.",
+      "Initialize from the first element so all-negative arrays work."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-015",
+    "title": "Best Time to Buy and Sell Stock Once",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "greedy",
+      "minimum_prefix"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n daily prices. Choose one day to buy and a later day to sell. Print the maximum profit; print 0 if no positive profit is possible.",
+    "example": {
+      "input": "6\n7 1 5 3 6 4\n",
+      "output": "5"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>p(n); for(auto &x:p)cin>>x;\n// TODO: maximize a later price minus an earlier price.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "6\n7 1 5 3 6 4\n",
+        "expected_output": "5"
+      },
+      {
+        "input": "5\n7 6 4 3 1\n",
+        "expected_output": "0"
+      },
+      {
+        "input": "2\n1 9\n",
+        "expected_output": "8"
+      },
+      {
+        "input": "1\n5\n",
+        "expected_output": "0"
+      }
+    ],
+    "common_misconceptions": [
+      "selling_before_buying",
+      "tracking_only_global_minimum_after_sale"
+    ],
+    "hints": [
+      "Maintain the minimum price seen so far.",
+      "At each day, calculate profit if you sold today."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-016",
+    "title": "Product of Array Except Self",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "prefix_product",
+      "suffix_product"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n non-zero or zero integers. Print an array where position i contains the product of all input values except a[i]. Do not use division. Inputs are chosen so each output fits in signed 64-bit.",
+    "example": {
+      "input": "4\n1 2 3 4\n",
+      "output": "24 12 8 6"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x;\n// TODO: compute products excluding the current index without division.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "4\n1 2 3 4\n",
+        "expected_output": "24 12 8 6"
+      },
+      {
+        "input": "3\n0 2 3\n",
+        "expected_output": "6 0 0"
+      },
+      {
+        "input": "4\n-1 1 0 -3\n",
+        "expected_output": "0 0 3 0"
+      },
+      {
+        "input": "1\n9\n",
+        "expected_output": "1"
+      }
+    ],
+    "common_misconceptions": [
+      "using_division",
+      "not_handling_zero_values"
+    ],
+    "hints": [
+      "Build prefix products, then multiply by a running suffix product.",
+      "The product before index i excludes a[i]."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1) extra excluding output"
+    }
+  },
+  {
+    "id": "arrays-017",
+    "title": "Majority Element",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "boyer_moore",
+      "frequency"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n integers. The input is guaranteed to contain a value occurring more than n/2 times. Print that majority value.",
+    "example": {
+      "input": "7\n2 2 1 1 1 2 2\n",
+      "output": "2"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<int>a(n); for(int &x:a)cin>>x;\n// TODO: find the guaranteed majority element in linear time and constant space.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "7\n2 2 1 1 1 2 2\n",
+        "expected_output": "2"
+      },
+      {
+        "input": "3\n5 5 1\n",
+        "expected_output": "5"
+      },
+      {
+        "input": "1\n-4\n",
+        "expected_output": "-4"
+      },
+      {
+        "input": "5\n9 9 9 2 3\n",
+        "expected_output": "9"
+      }
+    ],
+    "common_misconceptions": [
+      "assuming_majority_is_mode_without_proof",
+      "incorrect_candidate_reset"
+    ],
+    "hints": [
+      "Use a candidate and a balance counter.",
+      "Different values cancel in pairs; the majority survives."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-018",
+    "title": "Sort an Array of Zeroes, Ones and Twos",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "dutch_national_flag",
+      "three_pointers"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n values, each guaranteed to be 0, 1 or 2. Sort them in non-decreasing order in place and print the array.",
+    "example": {
+      "input": "6\n2 0 2 1 1 0\n",
+      "output": "0 0 1 1 2 2"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<int>a(n); for(int &x:a)cin>>x;\n// TODO: sort in one pass using three regions.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "6\n2 0 2 1 1 0\n",
+        "expected_output": "0 0 1 1 2 2"
+      },
+      {
+        "input": "3\n0 0 0\n",
+        "expected_output": "0 0 0"
+      },
+      {
+        "input": "4\n2 2 1 1\n",
+        "expected_output": "1 1 2 2"
+      },
+      {
+        "input": "1\n1\n",
+        "expected_output": "1"
+      }
+    ],
+    "common_misconceptions": [
+      "incrementing_mid_after_swapping_with_high",
+      "not_rechecking_swapped_value"
+    ],
+    "hints": [
+      "Maintain regions for 0s, unknown values, and 2s.",
+      "When swapping a 2 with the high end, inspect the incoming value before advancing."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-019",
+    "title": "Longest Consecutive Sequence",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "hash_set",
+      "sequence"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n integers. Print the length of the longest run of consecutive integer values, regardless of their order in the input.",
+    "example": {
+      "input": "6\n100 4 200 1 3 2\n",
+      "output": "4"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; unordered_set<long long>s; for(int i=0;i<n;i++){long long x;cin>>x;s.insert(x);}\n// TODO: find the longest consecutive-value sequence.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "6\n100 4 200 1 3 2\n",
+        "expected_output": "4"
+      },
+      {
+        "input": "5\n1 2 0 1 3\n",
+        "expected_output": "4"
+      },
+      {
+        "input": "4\n10 30 20 40\n",
+        "expected_output": "1"
+      },
+      {
+        "input": "0\n",
+        "expected_output": "0"
+      }
+    ],
+    "common_misconceptions": [
+      "starting_a_scan_from_every_value",
+      "not_deduplicating"
+    ],
+    "hints": [
+      "Only start counting from x when x-1 is absent.",
+      "Use a set to make membership checks efficient."
+    ],
+    "expected_complexity": {
+      "time": "O(n) average",
+      "space": "O(n)"
+    }
+  },
+  {
+    "id": "arrays-020",
+    "title": "Subarray with Given Sum (Positive Numbers)",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "sliding_window",
+      "positive_numbers"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n, an array of strictly positive integers, then target. Print the 1-based inclusive start and end indices of a contiguous subarray summing to target. If none exists, print -1.",
+    "example": {
+      "input": "5\n1 2 3 7 5\n12\n",
+      "output": "2 4"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x; long long target;cin>>target;\n// TODO: find a positive-number subarray with the target sum.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "5\n1 2 3 7 5\n12\n",
+        "expected_output": "2 4"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n11\n",
+        "expected_output": "-1"
+      },
+      {
+        "input": "1\n5\n5\n",
+        "expected_output": "1 1"
+      },
+      {
+        "input": "4\n1 1 1 1\n3\n",
+        "expected_output": "1 3"
+      }
+    ],
+    "common_misconceptions": [
+      "using_sliding_window_with_negative_values",
+      "not_shrinking_window"
+    ],
+    "hints": [
+      "Because all values are positive, expand right and shrink left when the sum is too large.",
+      "Check the sum after each adjustment."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-021",
+    "title": "Merge Two Sorted Arrays",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "two_pointers",
+      "merge"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n and m, then two sorted arrays. Print one merged sorted array containing all elements, including duplicates.",
+    "example": {
+      "input": "4 3\n1 3 5 7\n2 3 6\n",
+      "output": "1 2 3 3 5 6 7"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n,m; cin >> n >> m; vector<long long>a(n),b(m); for(auto &x:a)cin>>x; for(auto &x:b)cin>>x;\n// TODO: merge in sorted order.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "4 3\n1 3 5 7\n2 3 6\n",
+        "expected_output": "1 2 3 3 5 6 7"
+      },
+      {
+        "input": "0 2\n\n-1 4\n",
+        "expected_output": "-1 4"
+      },
+      {
+        "input": "2 0\n1 2\n\n",
+        "expected_output": "1 2"
+      },
+      {
+        "input": "1 1\n5\n5\n",
+        "expected_output": "5 5"
+      }
+    ],
+    "common_misconceptions": [
+      "forgetting_remaining_tail",
+      "dropping_equal_values"
+    ],
+    "hints": [
+      "Compare the first unmerged element of each array.",
+      "When one array ends, append the other array's remainder."
+    ],
+    "expected_complexity": {
+      "time": "O(n+m)",
+      "space": "O(n+m)"
+    }
+  },
+  {
+    "id": "arrays-022",
+    "title": "Find the Duplicate Number",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "cycle_detection",
+      "index_mapping"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n, followed by n integers whose values are in the range 1 through n-1. Exactly one distinct value is repeated one or more times. Print that repeated value without modifying the array.",
+    "example": {
+      "input": "5\n1 3 4 2 2\n",
+      "output": "2"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n    int n; cin >> n; vector<int>a(n); for(int &x:a)cin>>x;\n    // TODO: find the duplicate without modifying the array.\n}\n",
+    "test_cases": [
+      {
+        "input": "5\n1 3 4 2 2\n",
+        "expected_output": "2"
+      },
+      {
+        "input": "3\n3 1 3\n",
+        "expected_output": "3"
+      },
+      {
+        "input": "3\n1 1 2\n",
+        "expected_output": "1"
+      },
+      {
+        "input": "2\n2 2\n",
+        "expected_output": "2"
+      }
+    ],
+    "common_misconceptions": [
+      "sorting_or_modifying_when_forbidden",
+      "confusing_array_size_with_value_range"
+    ],
+    "hints": [
+      "Treat each value as a next index and use Floyd cycle detection.",
+      "The duplicate creates a cycle in this index graph."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-023",
+    "title": "Maximum Product Subarray",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "dynamic_programming",
+      "maximum_minimum"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n integers. Print the maximum product of any non-empty contiguous subarray. Products fit in signed 64-bit.",
+    "example": {
+      "input": "4\n2 3 -2 4\n",
+      "output": "6"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x;\n// TODO: track the maximum and minimum product ending at each position.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "4\n2 3 -2 4\n",
+        "expected_output": "6"
+      },
+      {
+        "input": "3\n-2 0 -1\n",
+        "expected_output": "0"
+      },
+      {
+        "input": "3\n-2 3 -4\n",
+        "expected_output": "24"
+      },
+      {
+        "input": "1\n-7\n",
+        "expected_output": "-7"
+      }
+    ],
+    "common_misconceptions": [
+      "tracking_only_maximum_product",
+      "not_resetting_after_zero"
+    ],
+    "hints": [
+      "A negative value can turn the smallest product into the largest.",
+      "Track both maximum and minimum products ending here."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-024",
+    "title": "Count Subarrays with Sum K",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "prefix_sum",
+      "hash_map"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n, an integer array that may contain negative values, and target k. Print the number of contiguous subarrays whose sum equals k.",
+    "example": {
+      "input": "5\n1 1 1 1 1\n2\n",
+      "output": "4"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x; long long k;cin>>k;\n// TODO: count subarrays with sum k, including negative values.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "5\n1 1 1 1 1\n2\n",
+        "expected_output": "4"
+      },
+      {
+        "input": "3\n1 -1 0\n0\n",
+        "expected_output": "3"
+      },
+      {
+        "input": "3\n-1 -1 -1\n-2\n",
+        "expected_output": "2"
+      },
+      {
+        "input": "1\n5\n0\n",
+        "expected_output": "0"
+      }
+    ],
+    "common_misconceptions": [
+      "using_sliding_window_when_negatives_exist",
+      "forgetting_empty_prefix_frequency"
+    ],
+    "hints": [
+      "Use prefix sums and count how often prefixSum-k has appeared.",
+      "Initialize the frequency of prefix sum zero to one."
+    ],
+    "expected_complexity": {
+      "time": "O(n) average",
+      "space": "O(n)"
+    }
+  },
+  {
+    "id": "arrays-025",
+    "title": "Set Matrix Zeroes",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "matrix",
+      "in_place"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read r and c followed by an r by c matrix. If any cell is zero, set its entire row and column to zero. Print the resulting matrix row by row.",
+    "example": {
+      "input": "3 3\n1 1 1\n1 0 1\n1 1 1\n",
+      "output": "1 0 1\n0 0 0\n1 0 1"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint r,c; cin >> r >> c; vector<vector<int>>a(r,vector<int>(c)); for(auto &row:a)for(int &x:row)cin>>x;\n// TODO: zero the corresponding rows and columns.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "3 3\n1 1 1\n1 0 1\n1 1 1\n",
+        "expected_output": "1 0 1\n0 0 0\n1 0 1"
+      },
+      {
+        "input": "1 4\n1 0 3 4\n",
+        "expected_output": "0 0 0 0"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "expected_output": "1 2\n3 4"
+      },
+      {
+        "input": "2 3\n0 1 2\n3 4 5\n",
+        "expected_output": "0 0 0\n0 4 5"
+      }
+    ],
+    "common_misconceptions": [
+      "zeroing_while_scanning_and_cascading",
+      "not_recording_original_zeroes"
+    ],
+    "hints": [
+      "First record which rows and columns contain original zeroes.",
+      "For the constant-space approach, use the first row and column as markers."
+    ],
+    "expected_complexity": {
+      "time": "O(r*c)",
+      "space": "O(1) extra for optimal approach"
+    }
+  },
+  {
+    "id": "arrays-026",
+    "title": "Spiral Matrix Traversal",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "matrix",
+      "simulation"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read r and c followed by a matrix. Print its elements in clockwise spiral order, starting at the top-left, separated by spaces.",
+    "example": {
+      "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+      "output": "1 2 3 6 9 8 7 4 5"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint r,c; cin >> r >> c; vector<vector<int>>a(r,vector<int>(c)); for(auto &row:a)for(int &x:row)cin>>x;\n// TODO: traverse the matrix in clockwise spiral order.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+        "expected_output": "1 2 3 6 9 8 7 4 5"
+      },
+      {
+        "input": "1 4\n1 2 3 4\n",
+        "expected_output": "1 2 3 4"
+      },
+      {
+        "input": "4 1\n1\n2\n3\n4\n",
+        "expected_output": "1 2 3 4"
+      },
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "expected_output": "1 2 4 3"
+      }
+    ],
+    "common_misconceptions": [
+      "revisiting_center_row_or_column",
+      "incorrect_boundary_updates"
+    ],
+    "hints": [
+      "Maintain top, bottom, left and right boundaries.",
+      "After traversing a boundary, shrink it and check that rows or columns remain."
+    ],
+    "expected_complexity": {
+      "time": "O(r*c)",
+      "space": "O(1) extra"
+    }
+  },
+  {
+    "id": "arrays-027",
+    "title": "Rotate a Square Matrix 90 Degrees Clockwise",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "concepts": [
+      "arrays",
+      "matrix",
+      "transpose",
+      "reverse"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n and an n by n matrix. Rotate it 90 degrees clockwise in place conceptually and print the result.",
+    "example": {
+      "input": "2\n1 2\n3 4\n",
+      "output": "3 1\n4 2"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<vector<int>>a(n,vector<int>(n)); for(auto &row:a)for(int &x:row)cin>>x;\n// TODO: rotate the square matrix 90 degrees clockwise.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "2\n1 2\n3 4\n",
+        "expected_output": "3 1\n4 2"
+      },
+      {
+        "input": "1\n9\n",
+        "expected_output": "9"
+      },
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+        "expected_output": "7 4 1\n8 5 2\n9 6 3"
+      }
+    ],
+    "common_misconceptions": [
+      "rotating_counterclockwise",
+      "transposing_across_wrong_diagonal"
+    ],
+    "hints": [
+      "Transpose the matrix, then reverse each row.",
+      "Try tracing the 2x2 example by hand."
+    ],
+    "expected_complexity": {
+      "time": "O(n^2)",
+      "space": "O(1) extra if in place"
+    }
+  },
+  {
+    "id": "arrays-028",
+    "title": "Find an Equilibrium Index",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "prefix_sum",
+      "suffix_sum"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n integers. Print the smallest zero-based index where the sum of elements strictly to its left equals the sum strictly to its right. Print -1 if no such index exists.",
+    "example": {
+      "input": "5\n1 3 5 2 2\n",
+      "output": "2"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); long long total=0; for(auto &x:a){cin>>x;total+=x;}\n// TODO: find the first index with equal left and right sums.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "5\n1 3 5 2 2\n",
+        "expected_output": "2"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected_output": "-1"
+      },
+      {
+        "input": "1\n10\n",
+        "expected_output": "0"
+      },
+      {
+        "input": "3\n0 0 0\n",
+        "expected_output": "0"
+      }
+    ],
+    "common_misconceptions": [
+      "including_current_element_in_side_sums",
+      "returning_last_instead_of_first"
+    ],
+    "hints": [
+      "Keep a running left sum and derive right sum from total.",
+      "Check the current index before adding its value to the left sum."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  },
+  {
+    "id": "arrays-029",
+    "title": "Leaders in an Array",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": [
+      "arrays",
+      "right_to_left_scan",
+      "suffix_maximum"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n integers. An element is a leader if it is greater than or equal to every element to its right. Print all leaders in their original left-to-right order.",
+    "example": {
+      "input": "6\n16 17 4 3 5 2\n",
+      "output": "17 5 2"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<long long>a(n); for(auto &x:a)cin>>x;\n// TODO: find all leaders and print them in original order.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "6\n16 17 4 3 5 2\n",
+        "expected_output": "17 5 2"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "expected_output": "3"
+      },
+      {
+        "input": "4\n4 4 4 4\n",
+        "expected_output": "4 4 4 4"
+      },
+      {
+        "input": "1\n-1\n",
+        "expected_output": "-1"
+      }
+    ],
+    "common_misconceptions": [
+      "using_strict_greater_when_equal_is_allowed",
+      "forgetting_to_restore_original_order"
+    ],
+    "hints": [
+      "Scan from right while maintaining the maximum seen.",
+      "Reverse the collected leaders before printing."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(n) output"
+    }
+  },
+  {
+    "id": "arrays-030",
+    "title": "Trapping Rain Water",
+    "topic": "Arrays",
+    "difficulty": "Hard",
+    "concepts": [
+      "arrays",
+      "two_pointers",
+      "prefix_maximum",
+      "suffix_maximum"
+    ],
+    "prerequisites": [
+      "arrays",
+      "loops"
+    ],
+    "description": "Read n non-negative bar heights. Each bar has width one. Print the total units of rain water trapped after raining.",
+    "example": {
+      "input": "6\n4 2 0 3 2 5\n",
+      "output": "9"
+    },
+    "starter_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\nint n; cin >> n; vector<int>h(n); for(int &x:h)cin>>x;\n// TODO: calculate trapped water using left and right boundaries.\n\n}\n",
+    "test_cases": [
+      {
+        "input": "6\n4 2 0 3 2 5\n",
+        "expected_output": "9"
+      },
+      {
+        "input": "3\n3 0 2\n",
+        "expected_output": "2"
+      },
+      {
+        "input": "4\n1 2 3 4\n",
+        "expected_output": "0"
+      },
+      {
+        "input": "5\n5 4 1 2 3\n",
+        "expected_output": "3"
+      }
+    ],
+    "common_misconceptions": [
+      "using_only_one_boundary",
+      "counting_bar_height_as_water"
+    ],
+    "hints": [
+      "Water above a position depends on the smaller of its left and right maximums.",
+      "A two-pointer method can process the side with the smaller boundary."
+    ],
+    "expected_complexity": {
+      "time": "O(n)",
+      "space": "O(1)"
+    }
+  }
+]

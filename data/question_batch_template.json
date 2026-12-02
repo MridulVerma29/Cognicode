@@ -1,0 +1,24 @@
+[
+  {
+    "id": "arrays-002",
+    "title": "Count Elements Greater Than a Target",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "concepts": ["arrays", "linear_scan", "comparisons"],
+    "prerequisites": ["variables", "loops", "conditionals"],
+    "description": "Read n, followed by n integers, and then a target value x. Print how many array elements are strictly greater than x.",
+    "constraints": ["1 <= n <= 100000", "-1000000000 <= a[i], x <= 1000000000"],
+    "example": {
+      "input": "5\\n2 8 1 10 5\\n5\\n",
+      "output": "2"
+    },
+    "starter_code": "#include <bits/stdc++.h>\\nusing namespace std;\\nint main() {\\n    int n; cin >> n;\\n    vector<long long> a(n);\\n    for (auto &v : a) cin >> v;\\n    long long x; cin >> x;\\n    // TODO: count values strictly greater than x.\\n    cout << 0 << '\\\\n';\\n    return 0;\\n}\\n",
+    "test_cases": [
+      {"input": "5\\n2 8 1 10 5\\n5\\n", "expected_output": "2"},
+      {"input": "4\\n1 2 3 4\\n10\\n", "expected_output": "0"},
+      {"input": "3\\n-5 -2 -1\\n-3\\n", "expected_output": "2"}
+    ],
+    "expected_complexity": {"time": "O(n)", "space": "O(1) auxiliary"},
+    "common_misconceptions": ["using_greater_than_or_equal", "forgetting_to_read_target"]
+  }
+]
