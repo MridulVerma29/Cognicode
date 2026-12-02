@@ -68,10 +68,15 @@ def _call_jdoodle(code: str, stdin: str) -> dict:
             data = json.loads(response.read().decode("utf-8"))
 
     except HTTPError as exc:
+        error_body = exc.read().decode(
+            "utf-8", errors="replace"
+        ).strip()
+
         if exc.code == 429:
             raise RemoteQuotaExceeded(
-                "Cognicode's daily remote execution allowance has been "
-                "exhausted. Please try again after the daily reset."
+                "Cognicode's daily remote execution allowance "
+                "has been exhausted. Please try again after "
+                "the daily reset."
             ) from exc
 
         if exc.code == 401:
@@ -81,8 +86,9 @@ def _call_jdoodle(code: str, stdin: str) -> dict:
             ) from exc
 
         raise RemoteRunnerUnavailable(
-            f"JDoodle service returned HTTP {exc.code}."
-        ) from exc
+            f"JDoodle HTTP {exc.code}: "
+            f"{error_body[:500] or 'No response body returned.'}"
+        ) from exc    
 
     except (URLError, TimeoutError, OSError) as exc:
         raise RemoteRunnerUnavailable(
