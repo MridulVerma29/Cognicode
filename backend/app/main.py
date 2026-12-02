@@ -35,7 +35,12 @@ from pydantic import BaseModel, Field
 
 from .sandbox import execute_cpp, SandboxUnavailable, SubmissionError
 
-
+from .remote_runner import (
+    execute_cpp_remote,
+    RemoteRunnerUnavailable,
+    RemoteQuotaExceeded,
+    RemoteSubmissionError,
+)
 
 
 
@@ -269,59 +274,79 @@ def get_concepts():
 
 
 
-@app.post("/api/execute")
 
+@app.post("/api/execute")
 def run_submission(submission: ExecuteIn):
 
     question = next(
-
         (q for q in QUESTIONS if q["id"] == submission.question_id),
-
         None,
-
     )
 
-
-
     if not question:
-
         raise HTTPException(status_code=404, detail="Question not found")
 
-
+    provider = os.getenv(
+        "COGNICODE_EXECUTION_PROVIDER", "docker"
+    ).strip().lower()
 
     try:
+        if provider == "jdoodle":
+            result = execute_cpp_remote(
+                submission.code,
+                question.get("test_cases", []),
+            )
 
-        result = execute_cpp(
+        elif provider == "docker":
+            result = execute_cpp(
+                submission.code,
+                question.get("test_cases", []),
+            )
 
-            submission.code,
+        else:
+            raise HTTPException(
+                status_code=500,
+                detail="Invalid C++ execution provider configuration.",
+            )
 
-            question.get("test_cases", []),
+    except RemoteQuotaExceeded as exc:
+        raise HTTPException(
+            status_code=429,
+            detail=str(exc),
+        ) from exc
 
-        )
+    except RemoteRunnerUnavailable as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+        ) from exc
+
+    except RemoteSubmissionError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc),
+        ) from exc
 
     except SandboxUnavailable as exc:
-
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+        ) from exc
 
     except SubmissionError as exc:
-
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc),
+        ) from exc
 
     result.update({
-
         "question_id": submission.question_id,
-
         "language": submission.language,
-
         "evidence_status": "verified_by_isolated_execution",
-
     })
 
-
-
     return result
+
 
 
 
