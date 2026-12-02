@@ -59,7 +59,11 @@ def _call_jdoodle(code: str, stdin: str) -> dict:
     request = Request(
         API_URL,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers={
+    		"Content-Type": "application/json",
+    		"Accept": "application/json",
+    		"User-Agent": "Cognicode/1.0 (C++ execution service)",
+	},
         method="POST",
     )
 
