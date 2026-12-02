@@ -14,7 +14,9 @@ import {
 import "./styles.css";
 import "./profile-menu.css";
 
-const API = "http://127.0.0.1:8000";
+const API = (
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
+).replace(/\/$/, "");
 
 async function apiRequest(path, options = {}) {
   const token = localStorage.getItem("cognicode_token");
@@ -317,7 +319,7 @@ function App() {
       }
 
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/auth/me", {
+        const response = await fetch(`${API}/api/auth/me`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
